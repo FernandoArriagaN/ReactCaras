@@ -53,27 +53,31 @@ const SubscriptionForm = () => {
   
   return (
     <ContSub>
-      <SubscriptionContainer onSubmit={handleSubmit}>
+      <SubscriptionContainer 
+        data-testid="form"
+        onSubmit={handleSubmit}>
         <FormSection>
           <TitleForm>Suscríbete</TitleForm>
           <ContainerForm id="subscriptionForm">
             <LabelName>Nombre:</LabelName>
             <InputName
+             data-testid="name"
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
             />
-            {error.name && <SpanName id="nameError">{error.name}</SpanName>}
+            {error.name && <SpanName data-testid="SpanName" id="nameError">{error.name}</SpanName>}
 
             <LabelEmail>Correo Electrónico:</LabelEmail>
             <InputEmail
+              data-testid="email"
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
             />
-            {error.email && <SpanEmail id="emailError">{error.email}</SpanEmail>}
+            {error.email && <SpanEmail data-testid="SpanEmail" id="emailError">{error.email}</SpanEmail>}
 
             <ButtonForm type="submit">Suscribirse</ButtonForm>
             <SuccessMessage id="successMessage">{successMessage}</SuccessMessage>
