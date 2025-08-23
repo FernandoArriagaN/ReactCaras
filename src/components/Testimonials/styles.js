@@ -1,87 +1,52 @@
 import styled from "styled-components";
-import Theme from "../../Theme";
 
-
-
-const TestimonialSection = styled.section `
+const TestimonialSection = styled.section`
     margin: 50px;
-    
-`
-const ContainerTestimonals = styled.div `
+`;
+
+const ContainerTestimonials = styled.div`
     display: flex;
     justify-content: space-evenly;
-` 
+    flex-wrap: wrap;
+    gap: 20px;
+`;
 
-const TitleCont = styled.h2 `
+const TitleCont = styled.h2`
     font-family: ${props => props.theme.fonts.SecondaryText};
     text-align: center;
     font-size: 30px;
-    margin-bottom:  50px;
-` 
+    margin-bottom: 50px;
+`;
 
-
-
-const TextTestimonial1 = styled.p `
+const TextTestimonial = styled.p`
     text-align: center;
-    font-size: 20px;
-    margin-bottom:  20px;
-` 
-
-const TextTestimonial2 = styled.p `
-    text-align: center;
-    font-size: 20px;
-    margin-bottom:  20px;
-` 
-
-
-const TestimonalTitle = styled.h2 `
-    text-align: center;
-    width: 100%;
-    font-size: 2em;
+    font-size: 18px;
     margin-bottom: 20px;
-    font-family: ${props => props.theme.fonts.SecondaryText};
-`
-const TestimonalPerson1 = styled.article `
+    line-height: 1.4;
+`;
+
+const TestimonialPerson = styled.article`
     background-color: ${props => props.theme.colors.button};
     padding: 20px;
     text-align: center;
     width: 300px;
     border-radius: 8px;
-`
-const TestimonalPerson2 = styled.article `
-    background-color: ${props => props.theme.colors.button};
-    padding: 20px;
-    text-align: center;
-    width: 300px;
-    border-radius: 8px;
-`
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+`;
 
-const ImgTestimonial1 = styled.img `
+const ImgTestimonial = styled.img`
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
     object-fit: cover;
-`
-
-const ImgTestimonial2 = styled.img `
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin-bottom: 50px;
-    object-fit: cover;
-`
-
+`;
 
 export {
     TestimonialSection,
-    TestimonalTitle,
-    TestimonalPerson1,
-    ImgTestimonial1,
-    ImgTestimonial2,
-    TestimonalPerson2,
+    ContainerTestimonials,
     TitleCont,
-    ContainerTestimonals,
-    TextTestimonial1,
-    TextTestimonial2
-}
+    TextTestimonial,
+    TestimonialPerson,
+    ImgTestimonial
+};

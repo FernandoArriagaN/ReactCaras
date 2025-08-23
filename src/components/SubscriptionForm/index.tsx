@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {  ButtonForm, ContainerForm, FormSection, ContSub, ImgContainer, InputEmail, InputName, SubscriptionContainer, TitleForm, LabelName, LabelEmail, SpanName, SpanEmail, SuccessMessage,  } from "./styles";
+import { ButtonForm, ContainerForm, FormSection, ContSub, ImgContainer, InputEmail, InputName, SubscriptionContainer, TitleForm, LabelName, LabelEmail,  SpanName, SpanEmail, SuccessMessage  } from "./styles";
 
 
 type FormState = {
@@ -19,7 +19,7 @@ const SubscriptionForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({...prev,[name]: value,}));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -48,42 +48,69 @@ const SubscriptionForm = () => {
     }
   };
 
-
-
-  
   return (
-    <ContSub>
-      <SubscriptionContainer 
-        data-testid="form"
-        onSubmit={handleSubmit}>
+    <ContSub aria-label="Formulario de suscripción">
+      <SubscriptionContainer as="article">
         <FormSection>
           <TitleForm>Suscríbete</TitleForm>
-          <ContainerForm id="subscriptionForm">
-            <LabelName>Nombre:</LabelName>
+          <ContainerForm 
+            id="subscriptionForm" 
+            onSubmit={handleSubmit} 
+            role="form"
+            aria-labelledby="formTitle"
+          >
+            <LabelName htmlFor="name">Nombre:</LabelName>
             <InputName
-             data-testid="name"
+              id="name"
               type="text"
               name="name"
               value={formData.name}
+              aria-required="true"
+              aria-describedby="nameError"
               onChange={handleChange}
             />
-            {error.name && <SpanName data-testid="SpanName" id="nameError">{error.name}</SpanName>}
+            {error.name && (
+              <SpanName 
+                id="nameError" 
+                role="alert" 
+                aria-live="assertive"
+              >
+                {error.name}
+              </SpanName>
+            )}
 
-            <LabelEmail>Correo Electrónico:</LabelEmail>
+            <LabelEmail htmlFor="email">Correo Electrónico:</LabelEmail>
             <InputEmail
-              data-testid="email"
+              id="email"
               type="email"
               name="email"
               value={formData.email}
+              aria-required="true"
+              aria-describedby="emailError"
               onChange={handleChange}
             />
-            {error.email && <SpanEmail data-testid="SpanEmail" id="emailError">{error.email}</SpanEmail>}
+            {error.email && (
+              <SpanEmail 
+                id="emailError" 
+                role="alert" 
+                aria-live="assertive"
+              >
+                {error.email}
+              </SpanEmail>
+            )}
 
             <ButtonForm type="submit">Suscribirse</ButtonForm>
-            <SuccessMessage id="successMessage">{successMessage}</SuccessMessage>
+
+            <SuccessMessage 
+              id="successMessage" 
+              role="status" 
+              aria-live="polite"
+            >
+              {successMessage}
+            </SuccessMessage>
           </ContainerForm>
         </FormSection>
-        <ImgContainer />
+        <ImgContainer aria-hidden="true" />
       </SubscriptionContainer>
     </ContSub>
   );
