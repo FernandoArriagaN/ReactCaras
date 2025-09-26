@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ButtonForm, ContainerForm, FormSection, ContSub, ImgContainer, InputEmail, InputName, SubscriptionContainer, TitleForm, LabelName, LabelEmail,  SpanName, SpanEmail, SuccessMessage  } from "./styles";
+import { ButtonForm, ContainerForm, FormSection, ContSub, BgGradient, ImgContainer, InputEmail, InputName, SubscriptionContainer, TitleForm, LabelName, LabelEmail,  SpanName, SpanEmail, SuccessMessage  } from "./styles";
 
 
 type FormState = {
@@ -51,8 +51,9 @@ const SubscriptionForm = () => {
   return (
     <ContSub aria-label="Formulario de suscripción">
       <SubscriptionContainer as="article">
+        <BgGradient/>
         <FormSection>
-          <TitleForm>Suscríbete</TitleForm>
+          <TitleForm>Recibe lo mejor directo en tu correo</TitleForm>
           <ContainerForm 
             id="subscriptionForm" 
             onSubmit={handleSubmit} 
@@ -110,7 +111,7 @@ const SubscriptionForm = () => {
             </SuccessMessage>
           </ContainerForm>
         </FormSection>
-        <ImgContainer aria-hidden="true" />
+        <ImgContainer  aria-hidden="true"/>
       </SubscriptionContainer>
     </ContSub>
   );
