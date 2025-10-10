@@ -17,11 +17,12 @@ Además, el código fue **minificado para optimizar el rendimiento y mejorar los
 
 ##  Tecnologías utilizadas
 
-- **React** 
+- **React.js**
 - **Styled Components**
-- **JavaScript **
-- **CSS **
+- **HTML5**
+- **CSS3**
 - **Código minificado para optimización**
+- **Diseño responsive**
 
 
 ---
