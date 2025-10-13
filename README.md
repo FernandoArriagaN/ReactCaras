@@ -1,4 +1,11 @@
-# Caras
+# Caras landing page
+
+
+<img width="1586" height="722" alt="carasCaratula" src="https://github.com/user-attachments/assets/204fa5e6-61e3-4d4c-b55a-bdef171b296e" />
+
+
+
+
 
 **Caras** es una landing page desarrollada para atraer y captar suscriptores de la revista mexicana **"Caras"**, especializada en entretenimiento y noticias del mundo del espectáculo.
 
